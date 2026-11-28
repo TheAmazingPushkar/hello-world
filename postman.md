@@ -128,11 +128,22 @@ save, send, observe, verify, in test result, headers, body
 repeat multiple times to observe name generated
 use 3 dots in folder to run, verify.
 
-# prog 6
-
-
-
-
+# prog 6 variables and environment
+launch postman, create a collection
+click envrnmnet on left side, create a new one "Lab Environment"
+create a variable - baseUrl - with value "https://jsonplaceholder.typicode.com"
+selct Lab Environment from env dropdown on top right corner
+-> get request "Working with variables and environment"
+url - {{baseUrl}}/posts/{{postId}}
+scripts -> before request
+pm.variables.set("postId", 2);
+save, send, observe postman auto replaces {{baseUrl}} and {{postId}}
+verify that postid is resolved properly
+tests tab, after, 
+pm.globals.set("lastStatusCode",pm.response.code);
+open globals section in bottom right, verify that the variable laststatuscode is created with value 200
+modify postId 2 to 5
+send,observe
 
 
 
