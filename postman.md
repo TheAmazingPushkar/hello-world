@@ -25,7 +25,7 @@ step D
 -> delete request
 url - https://jsonplaceholder.typicode.com/posts/1
 
-# Prog 2
+# Prog 2 explore postman
 launch postman, observe main components
 click new then collection, create new collection "postman lab programs"
 -> get request "Get Users"
@@ -46,7 +46,7 @@ documents is left bottom, add a brief description
 next in program folder/collctn folder hit rub, to run collection, then verify
 3 dots in collection, click export, export in json
 
-# Prog 3
+# Prog 3 api testing
 launch postman,open postman, create collection
 -> get request
 url - https://jsonplaceholder.typicode.com/posts/1
@@ -69,7 +69,7 @@ modify first script by changing status code from 200 to 404
 save. send, it will fail, restore to 200 execute again
 verify all test cases
 
-# Prog 4
+# Prog 4 api validation
 launch postman, new collection
 -> get request 
 url - https://jsonplaceholder.typicode.com/posts/1
@@ -100,6 +100,38 @@ save, send
 observe, then open test results
 now modify , such as 200 to 404
 observe failed test case, restore
+
+# Prog 5 dynamic title
+open postman,create collection
+-> post request "Automation of API testing"
+url - https://jsonplaceholder.typicode.com/posts
+scripts -> pre-request/before request
+-> script to generate a random title brfore sending the rquest
+pm.globals.set("randomTitle", "Post_" + Math.random().toString(36).substring(2,7));
+click body tab -> raw -> json
+{
+    "title": "{{randomTitle}}",
+    "body" : "API testing using Postman",
+    "userId": 1
+}
+now go to scripts -> after request
+-> script to verify status code
+pm.test("Status code is 201",function(){
+    pm.response.to.have.status(201);
+});
+-> script to verify , tittle returned in the response matches the one generated
+pm.test("tittle matches", function(){
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.title).to.eql(pm.globals.get("randomTitle"));
+});
+save, send, observe, verify, in test result, headers, body
+repeat multiple times to observe name generated
+use 3 dots in folder to run, verify.
+
+# prog 6
+
+
+
 
 
 
